@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMMERCE SAHLA — تدبير العقارات الفلاحية واللازاريت</title>
+  <style>
+    /* ==========================================================================
+       1. المتغيرات والألوان الأساسية (الهوية البصرية الفلاحية)
+       ========================================================================== */
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-pale: #f0fdf4;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --info: #0284c7;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. الترويسة وشريط التنقل (Header & Tabs)
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #052e16 100%);
+      color: #fff;
+      padding: 1.35rem 1rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0.4rem 0 0;
+      font-size: 0.92rem;
+      color: #dcfce7;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      background: #e2e8f0;
+      padding: 0.7rem 1rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      padding: 0.7rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--text);
+      transition: all 0.2s ease;
+      font-size: 0.94rem;
+    }
+
+    .tab-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(20, 83, 45, 0.25);
+    }
+
+    /* ==========================================================================
+       3. الحاوية والبطاقات والشبكات (Layout & Cards)
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 1.4rem auto;
+      padding: 0 1rem 3.5rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.3rem;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+      color: var(--primary);
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       4. حقول الإدخال وحاسبة ONSSA
+       ========================================================================== */
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.87rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.93rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.14);
+    }
+
+    .onssa-box {
+      margin-top: 1rem;
+      background: var(--primary-pale);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .calc-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1px solid #86efac;
+      padding: 0.35rem 0.6rem;
+      border-radius: 7px;
+      margin-top: 0.4rem;
+      font-weight: 700;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.45rem;
+    }
+
+    .checkbox-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .checkbox-item:hover {
+      background: #e2e8f0;
+    }
+
+    .checkbox-item input {
+      width: auto;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       5. الأزرار والشارات (Buttons & Badges)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #b45309;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 0.38rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.15rem;
+    }
+
+    /* ==========================================================================
+       6. الإحصائيات والجدول (Stats & Table)
+       ========================================================================== */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-right: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box strong {
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 920px;
+    }
+
+    th, td {
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-top: 0.25rem;
+    }
+
+    .badge-sale {
+      background: var(--accent-light);
+      color: #92400e;
+    }
+
+    .badge-rent {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.8rem 1rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* إشعار منبثق بدلاً من alert/confirm */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      border-right: 4px solid var(--accent);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 999;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* نافذة تأكيد الحذف المخصصة */
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .confirm-modal.open {
+      display: flex;
+    }
+
+    .confirm-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.4rem;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+
+    .confirm-box h3 {
+      margin: 0 0 0.5rem;
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>COMMERCE SAHLA — تدبير العقارات الفلاحية واللازاريت</h1>
+  <p>استمارة تسجيل العروض العقارية (أراضي، ضيعات، إسطبلات / كرنتينا) مع التقدير التلقائي للسعة حسب معايير ONSSA</p>
+</header>
+
+<div class="nav-tabs">
+  <button type="button" class="tab-btn active" id="tabBtnForm" onclick="switchTab('form-tab', this)">📝 تسجيل عقار جديد</button>
+  <button type="button" class="tab-btn" id="tabBtnAdmin" onclick="switchTab('admin-tab', this)">📊 لوحة تنظيم الطلبات والبحث (<span id="countBadge">0</span>)</button>
+</div>
+
+<div class="container">
+
+  <!-- ========================================================================
+       التبويب الأول: استمارة تسجيل عقار جديد
+       ======================================================================== -->
+  <div id="form-tab" class="section active">
+    <div class="card">
+      <h2>معلومات العرض العقاري (بيع أو كراء)</h2>
+      <div class="note-box">
+        <strong>ملاحظة للمالك أو الوسيط:</strong> بمجرد إدخال مساحة الكوري المغطى (م²)، يقوم النظام تلقائياً بحساب الطاقة الاستيعابية التقديرية وفق معايير السلامة الصحية (ONSSA).
+      </div>
+
+      <form id="propertyForm">
+        <!-- بيانات المرسل -->
+        <div class="grid-3">
+          <div>
+            <label for="ownerName">الاسم الكامل للمالك / المرسل *</label>
+            <input type="text" id="ownerName" placeholder="مثال: الحاج أحمد / السي كريم" required />
+          </div>
+          <div>
+            <label for="ownerPhone">رقم الهاتف (واتساب) *</label>
+            <input type="tel" id="ownerPhone" placeholder="مثال: 0661000000" required />
+          </div>
+          <div>
+            <label for="senderRole">صفة المرسل</label>
+            <select id="senderRole">
+              <option value="مالك مباشر">مالك مباشر (Propriétaire)</option>
+              <option value="وسيط عقاري">وسيط عقاري (Intermédiaire)</option>
+              <option value="مكلف بالتسيير">مكلف بالتسيير (Gérant)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin:1.1rem 0;" />
+
+        <!-- نوع العقار والعملية والوضعية القانونية -->
+        <div class="grid-3">
+          <div>
+            <label for="propType">نوع العقار *</label>
+            <select id="propType" required>
+              <option value="لازاريت / كرنتينا معتمدة">لازاريت / كرنتينا معتمدة (Lazaret)</option>
+              <option value="إسطبل / كوري للتسمين أو الحليب">إسطبل / كوري للتسمين أو الحليب</option>
+              <option value="ضيعة فلاحية مجهزة">ضيعة فلاحية مجهزة (Ferme équipée)</option>
+              <option value="أرض فلاحية عارية">أرض فلاحية عارية (Terrain agricole)</option>
+            </select>
+          </div>
+          <div>
+            <label for="dealType">نوع العملية *</label>
+            <select id="dealType" required>
+              <option value="كراء">كراء (Location)</option>
+              <option value="بيع">بيع (Vente)</option>
+              <option value="بيع أو كراء">بيع أو كراء (Les deux)</option>
+            </select>
+          </div>
+          <div>
+            <label for="legalStatus">الوضعية القانونية للعقار</label>
+            <select id="legalStatus">
+              <option value="محفظ (Titre Foncier)">محفظ (Titre Foncier)</option>
+              <option value="في طور التحفيظ (Réquisition)">في طور التحفيظ (Réquisition)</option>
+              <option value="ملكية عدلية (Melkia)">ملكية عدلية (Melkia)</option>
+              <option value="أرض سلالية / كراء طويل الأمد">أرض سلالية / كراء طويل الأمد</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- الموقع الجغرافي والولوج -->
+        <div class="grid-3" style="margin-top:1rem;">
+          <div>
+            <label for="region">الجهة / المنطقة *</label>
+            <select id="region" required>
+              <option value="الدار البيضاء - سطات (الشاوية/دكالة)">الدار البيضاء - سطات (الشاوية/دكالة)</option>
+              <option value="بنسليمان - المحمدية">بنسليمان - المحمدية</option>
+              <option value="الرباط - سلا - القنيطرة (الغرب/زعير)">الرباط - سلا - القنيطرة (الغرب/زعير)</option>
+              <option value="فاس - مكناس (سايس)">فاس - مكناس (سايس)</option>
+              <option value="مراكش - آسفي (الحوز/الرحامنة)">مراكش - آسفي (الحوز/الرحامنة)</option>
+              <option value="بني ملال - خنيفرة (تادلة)">بني ملال - خنيفرة (تادلة)</option>
+              <option value="طنجة - تطوان - الحسيمة (اللوكوس)">طنجة - تطوان - الحسيمة (اللوكوس)</option>
+              <option value="سوس - ماسة">سوس - ماسة</option>
+              <option value="الشرق (وجدة/بركان/الناظور)">الشرق (وجدة/بركان/الناظور)</option>
+              <option value="جهة أخرى">جهة أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label for="city">المدينة أو الجماعة القروية *</label>
+            <input type="text" id="city" placeholder="مثال: برشيد، سيدي بطاش، تيفلت، الجديدة..." required />
+          </div>
+          <div>
+            <label for="roadAccess">البعد عن الطريق المعبد (الكدرون)</label>
+            <input type="text" id="roadAccess" placeholder="مثال: على الطريق مباشرة / 500 متر بيست" />
+          </div>
+        </div>
+
+        <!-- المساحات والحاسبة التلقائية لمعايير ONSSA -->
+        <div class="onssa-box">
+          <div class="grid-4">
+            <div>
+              <label for="landArea">المساحة الإجمالية للأرض *</label>
+              <input type="text" id="landArea" placeholder="مثال: 5 هكتارات أو 10000 م²" required />
+            </div>
+            <div>
+              <label for="barnArea">مساحة الكوري المغطى (م²) *</label>
+              <input type="number" id="barnArea" placeholder="مثال: 1200" min="0" required oninput="calculateOnssaCapacity()" />
+            </div>
+            <div>
+              <label for="livestockType">نوع القطيع لحساب السعة</label>
+              <select id="livestockType" onchange="calculateOnssaCapacity()">
+                <option value="4">عجول التسمين (~4 م²/رأس)</option>
+                <option value="6.5">أبقار حلوب (~6.5 م²/رأس)</option>
+                <option value="1.2">أغنام (~1.2 م²/رأس)</option>
+              </select>
+            </div>
+            <div>
+              <label for="capacity">الطاقة الاستيعابية (ONSSA)</label>
+              <input type="number" id="capacity" placeholder="يُحسب تلقائياً..." min="0" />
+            </div>
+          </div>
+          <span id="onssaBreakdown" class="calc-hint">أدخل مساحة الكوري المغطى بالمتر المربع (م²) لحساب الطاقة الاستيعابية تلقائياً.</span>
+        </div>
+
+        <!-- الثمن والعمولة -->
+        <div class="grid-2" style="margin-top:1rem;">
+          <div>
+            <label for="price">الثمن المطلوب (بالدرهم) *</label>
+            <input type="text" id="price" placeholder="مثال: 25,000 درهم/شهر أو 350 مليون سنتيم" required />
+          </div>
+          <div>
+            <label for="commissionAgreed">موافقة المالك على عمولة الوساطة (Commerce Sahla)</label>
+            <select id="commissionAgreed">
+              <option value="نعم - موافق (شهر كراء أو 2.5% بيع)">نعم - موافق (شهر كراء أو 2.5% بيع)</option>
+              <option value="يُناقش عند التواصل">يُناقش عند التواصل</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- التجهيزات -->
+        <div style="margin-top:1rem;">
+          <label>التجهيزات المتوفرة في العقار:</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" value="بئر / صوندا" class="equip-cb" /> بئر / صوندا</label>
+            <label class="checkbox-item"><input type="checkbox" value="خزان ماء (شاطو)" class="equip-cb" /> خزان ماء (شاطو)</label>
+            <label class="checkbox-item"><input type="checkbox" value="كهرباء 380V" class="equip-cb" /> كهرباء 380V</label>
+            <label class="checkbox-item"><input type="checkbox" value="سياج / سور خارجي" class="equip-cb" /> سياج / سور خارجي</label>
+            <label class="checkbox-item"><input type="checkbox" value="سكن للحارس / الإدارة" class="equip-cb" /> سكن للحارس / الإدارة</label>
+            <label class="checkbox-item"><input type="checkbox" value="مخزن أعلاف (هنغار)" class="equip-cb" /> مخزن أعلاف (هنغار)</label>
+            <label class="checkbox-item"><input type="checkbox" value="اعتماد ONSSA سابق" class="equip-cb" /> اعتماد ONSSA سابق</label>
+          </div>
+        </div>
+
+        <!-- ملاحظات -->
+        <div style="margin-top:1rem;">
+          <label for="notes">تفاصيل إضافية (حالة السقف، المعالف، المسافة عن الميناء، ملاحظات...)</label>
+          <textarea id="notes" rows="3" placeholder="اكتب أي تفاصيل مهمة وردت في رسالة المالك..."></textarea>
+        </div>
+
+        <!-- أزرار الحفظ والإرسال -->
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">💾 حفظ العرض في قاعدة البيانات</button>
+          <button type="button" class="btn btn-whatsapp" onclick="saveAndSendWhatsApp()">📲 حفظ وإرسال ملخص عبر واتساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       التبويب الثاني: لوحة تنظيم الطلبات والبحث
+       ======================================================================== -->
+  <div id="admin-tab" class="section">
+    <!-- شريط الإحصائيات -->
+    <div class="stats-bar">
+      <div class="stat-box"><span>إجمالي العقارات المسجلة</span><strong id="statTotal">0</strong></div>
+      <div class="stat-box" style="border-right-color:#0284c7;"><span>عروض الكراء</span><strong id="statRent" style="color:#0284c7;">0</strong></div>
+      <div class="stat-box" style="border-right-color:#d97706;"><span>عروض البيع</span><strong id="statSale" style="color:#d97706;">0</strong></div>
+      <div class="stat-box" style="border-right-color:#86198f;"><span>لازاريت / إسطبلات</span><strong id="statBarns" style="color:#86198f;">0</strong></div>
+    </div>
+
+    <!-- الفلاتر وأزرار التصدير -->
+    <div class="card">
+      <h2>تصفية وتصدير قاعدة البيانات</h2>
+      <div class="grid-3">
+        <div>
+          <label for="searchInput">بحث سريع (المدينة، الاسم، الهاتف، الثمن)</label>
+          <input type="text" id="searchInput" placeholder="ابحث هنا..." oninput="renderTable()" />
+        </div>
+        <div>
+          <label for="filterDeal">تصفية حسب العملية</label>
+          <select id="filterDeal" onchange="renderTable()">
+            <option value="">الكل (بيع وكراء)</option>
+            <option value="كراء">كراء فقط</option>
+            <option value="بيع">بيع فقط</option>
+            <option value="بيع أو كراء">بيع أو كراء</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterType">تصفية حسب نوع العقار</label>
+          <select id="filterType" onchange="renderTable()">
+            <option value="">جميع الأنواع</option>
+            <option value="لازاريت / كرنتينا معتمدة">لازاريت / كرنتينا معتمدة</option>
+            <option value="إسطبل / كوري للتسمين أو الحليب">إسطبل / كوري للتسمين أو الحليب</option>
+            <option value="ضيعة فلاحية مجهزة">ضيعة فلاحية مجهزة</option>
+            <option value="أرض فلاحية عارية">أرض فلاحية عارية</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportCSV()">📥 تصدير إلى Excel (CSV)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportJSON()">💾 نسخ احتياطي (JSON)</button>
+        <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+          📂 استيراد نسخة (JSON)
+          <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button type="button" class="btn btn-accent btn-sm" onclick="addSampleData()">➕ إضافة مثال تجريبي</button>
+      </div>
+    </div>
+
+    <!-- جدول العقارات -->
+    <div class="card">
+      <h2>لائحة العقارات والطلبات المسجلة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>المالك / الهاتف</th>
+              <th>العقار والعملية</th>
+              <th>الموقع</th>
+              <th>المساحات والسعة (ONSSA)</th>
+              <th>الثمن المطلوب</th>
+              <th>التجهيزات والملاحظات</th>
+              <th>حالة الملف</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="propertiesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- نافذة تأكيد الحذف -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <h3>تأكيد الحذف</h3>
+    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.1rem;">هل أنت متأكد من حذف هذا العقار نهائياً من قاعدة البيانات؟</p>
+    <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeDeleteModal()">إلغاء</button>
+      <button type="button" class="btn btn-danger" id="confirmDeleteBtn">نعم، احذف</button>
+    </div>
+  </div>
+</div>
+
+<!-- إشعار منبثق -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+  /**
+   * ==========================================================================
+   * الإعدادات العامة والتخزين المحلي
+   * ==========================================================================
+   */
+  const ADMIN_WHATSAPP = "212661771982";
+  const STORAGE_KEY = "commerce_sahla_properties_v1";
+
+  let properties = [];
+  let pendingDeleteId = null;
+
+  function loadProperties() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      properties = raw ? JSON.parse(raw) : [];
+    } catch (err) {
+      properties = [];
+    }
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+    } catch (err) {
+      showToast("⚠️ تعذر الحفظ في ذاكرة المتصفح.");
+    }
+    updateStats();
+  }
+
+  function showToast(text) {
+    const el = document.getElementById("toastMsg");
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 3600);
+  }
+
+  /**
+   * ==========================================================================
+   * حاسبة الطاقة الاستيعابية التلقائية حسب معايير ONSSA
+   * ==========================================================================
+   */
+  function calculateOnssaCapacity() {
+    const barnArea = parseFloat(document.getElementById("barnArea").value) || 0;
+    const sqmPerHead = parseFloat(document.getElementById("livestockType").value) || 4;
+    const capacityInput = document.getElementById("capacity");
+    const hint = document.getElementById("onssaBreakdown");
+
+    if (barnArea <= 0) {
+      capacityInput.value = 0;
+      hint.textContent = "أرض عارية أو بدون مساحة مغطاة (0 رأس)";
+      return;
+    }
+
+    const estimatedHeads = Math.floor(barnArea / sqmPerHead);
+    const calvesCap = Math.floor(barnArea / 4);
+    const dairyCap = Math.floor(barnArea / 6.5);
+    const sheepCap = Math.floor(barnArea / 1.2);
+
+    capacityInput.value = estimatedHeads;
+    hint.textContent = `تقدير ONSSA: ~${calvesCap} عجل تسمين | ~${dairyCap} بقرة حلوب | ~${sheepCap} رأس غنم`;
+  }
+
+  /**
+   * ==========================================================================
+   * التنقل بين التبويبات وجمع البيانات
+   * ==========================================================================
+   */
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+    if (tabId === "admin-tab") {
+      renderTable();
+    }
+  }
+
+  function collectFormData() {
+    const equips = Array.from(document.querySelectorAll(".equip-cb:checked")).map(cb => cb.value);
+    const typeSelect = document.getElementById("livestockType");
+    const livestockLabel = typeSelect.options[typeSelect.selectedIndex].text.split("(")[0].trim();
+
+    return {
+      id: Date.now(),
+      date: new Date().toLocaleDateString("fr-MA"),
+      ownerName: document.getElementById("ownerName").value.trim(),
+      ownerPhone: document.getElementById("ownerPhone").value.trim(),
+      senderRole: document.getElementById("senderRole").value,
+      propType: document.getElementById("propType").value,
+      dealType: document.getElementById("dealType").value,
+      legalStatus: document.getElementById("legalStatus").value,
+      region: document.getElementById("region").value,
+      city: document.getElementById("city").value.trim(),
+      roadAccess: document.getElementById("roadAccess").value.trim(),
+      landArea: document.getElementById("landArea").value.trim(),
+      barnArea: document.getElementById("barnArea").value || "0",
+      livestockCategory: livestockLabel,
+      capacity: document.getElementById("capacity").value || "0",
+      price: document.getElementById("price").value.trim(),
+      commissionAgreed: document.getElementById("commissionAgreed").value,
+      equipments: equips.join("، ") || "غير محدد",
+      notes: document.getElementById("notes").value.trim(),
+      status: "جديد"
+    };
+  }
+
+  document.getElementById("propertyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const item = collectFormData();
+    properties.unshift(item);
+    saveToStorage();
+    this.reset();
+    document.getElementById("onssaBreakdown").textContent = "أدخل مساحة الكوري المغطى بالمتر المربع (م²) لحساب الطاقة الاستيعابية تلقائياً.";
+    showToast("✅ تم حفظ العرض في قاعدة البيانات بنجاح!");
+  });
+
+  function saveAndSendWhatsApp() {
+    const form = document.getElementById("propertyForm");
+    if (!form.reportValidity()) return;
+
+    const item = collectFormData();
+    properties.unshift(item);
+    saveToStorage();
+
+    const msg =
+`*عرض عقار فلاحي جديد - COMMERCE SAHLA*
+-------------------------
+*المالك:* ${item.ownerName} (${item.senderRole})
+*الهاتف:* ${item.ownerPhone}
+*نوع العقار:* ${item.propType}
+*العملية:* ${item.dealType}
+*الموقع:* ${item.city} (${item.region})
+*الوضعية القانونية:* ${item.legalStatus}
+*مساحة الأرض:* ${item.landArea}
+*مساحة الكوري:* ${item.barnArea} م²
+*الطاقة الاستيعابية (ONSSA):* ~${item.capacity} رأس (${item.livestockCategory})
+*الثمن المطلوب:* ${item.price}
+*التجهيزات:* ${item.equipments}
+*العمولة:* ${item.commissionAgreed}
+*ملاحظات:* ${item.notes || "لا توجد"}`;
+
+    form.reset();
+    document.getElementById("onssaBreakdown").textContent = "أدخل مساحة الكوري المغطى بالمتر المربع (م²) لحساب الطاقة الاستيعابية تلقائياً.";
+    showToast("✅ تم حفظ العرض! جاري فتح واتساب...");
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+  }
+
+  /**
+   * ==========================================================================
+   * الإحصائيات والجدول وإجراءات المشرف
+   * ==========================================================================
+   */
+  function updateStats() {
+    document.getElementById("countBadge").textContent = properties.length;
+    document.getElementById("statTotal").textContent = properties.length;
+    document.getElementById("statRent").textContent = properties.filter(p => p.dealType.includes("كراء")).length;
+    document.getElementById("statSale").textContent = properties.filter(p => p.dealType.includes("بيع")).length;
+    document.getElementById("statBarns").textContent = properties.filter(p => p.propType.includes("لازاريت") || p.propType.includes("إسطبل")).length;
+  }
+
+  function updateStatus(id, newStatus) {
+    const idx = properties.findIndex(p => p.id === id);
+    if (idx !== -1) {
+      properties[idx].status = newStatus;
+      saveToStorage();
+      renderTable();
+      showToast("تم تحديث حالة الملف.");
+    }
+  }
+
+  function askDeleteProperty(id) {
+    pendingDeleteId = id;
+    document.getElementById("confirmModal").classList.add("open");
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById("confirmModal").classList.remove("open");
+  }
+
+  document.getElementById("confirmDeleteBtn").addEventListener("click", function() {
+    if (pendingDeleteId !== null) {
+      properties = properties.filter(p => p.id !== pendingDeleteId);
+      saveToStorage();
+      renderTable();
+      showToast("🗑️ تم حذف العقار من اللائحة.");
+    }
+    closeDeleteModal();
+  });
+
+  function shareOfferToInvestor(id) {
+    const p = properties.find(item => item.id === id);
+    if (!p) return;
+    // بطاقة عرض بدون اسم أو هاتف المالك لحماية عمولة الوساطة
+    const anonMsg =
+`*فرصة عقارية فلاحية — COMMERCE SAHLA*
+-------------------------
+*النوع:* ${p.propType} (${p.dealType})
+*المنطقة:* ${p.city} - ${p.region}
+*الوضعية القانونية:* ${p.legalStatus}
+*مساحة الأرض:* ${p.landArea}
+*مساحة الكوري المغطى:* ${p.barnArea} م²
+*الطاقة الاستيعابية التقديرية (ONSSA):* ~${p.capacity} رأس (${p.livestockCategory || "عجول التسمين"})
+*التجهيزات:* ${p.equipments}
+*الثمن المطلوب:* ${p.price}
+-------------------------
+للمعاينة أو تفاصيل إضافية، تواصل معنا مباشرة.`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(anonMsg)}`, "_blank", "noopener,noreferrer");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderTable() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const deal = document.getElementById("filterDeal").value;
+    const type = document.getElementById("filterType").value;
+
+    const filtered = properties.filter(p => {
+      const matchText = [p.ownerName, p.ownerPhone, p.city, p.region, p.price, p.notes].join(" ").toLowerCase().includes(q);
+      const matchDeal = !deal || p.dealType === deal;
+      const matchType = !type || p.propType === type;
+      return matchText && matchDeal && matchType;
+    });
+
+    const tbody = document.getElementById("propertiesBody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:1.6rem; color:#64748b;">لا توجد عقارات مطابقة حالياً. أضف عقاراً من التبويب الأول أو اضغط على "إضافة مثال تجريبي".</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => {
+      const dealClass = p.dealType.includes("بيع") && !p.dealType.includes("كراء") ? "badge-sale" : "badge-rent";
+      return `
+        <tr>
+          <td style="white-space:nowrap;">${escapeHtml(p.date)}</td>
+          <td>
+            <strong>${escapeHtml(p.ownerName)}</strong><br>
+            <small style="color:var(--muted);">${escapeHtml(p.senderRole)}</small><br>
+            <a href="tel:${escapeHtml(p.ownerPhone)}" style="color:var(--primary); font-weight:700; text-decoration:none;">${escapeHtml(p.ownerPhone)}</a>
+          </td>
+          <td>
+            <strong>${escapeHtml(p.propType)}</strong><br>
+            <span class="badge ${dealClass}">${escapeHtml(p.dealType)}</span><br>
+            <small style="color:var(--muted);">${escapeHtml(p.legalStatus)}</small>
+          </td>
+          <td>
+            <strong>${escapeHtml(p.city)}</strong><br>
+            <small>${escapeHtml(p.region)}</small><br>
+            <small style="color:var(--muted);">${escapeHtml(p.roadAccess)}</small>
+          </td>
+          <td>
+            الأرض: <strong>${escapeHtml(p.landArea)}</strong><br>
+            الكوري: <strong>${escapeHtml(p.barnArea)} م²</strong><br>
+            <span style="color:var(--primary); font-weight:800;">السعة: ~${escapeHtml(p.capacity)} رأس</span>
+            ${p.livestockCategory ? `<br><small>(${escapeHtml(p.livestockCategory)})</small>` : ""}
+          </td>
+          <td>
+            <strong>${escapeHtml(p.price)}</strong><br>
+            <small style="color:var(--muted);">${escapeHtml(p.commissionAgreed)}</small>
+          </td>
+          <td>
+            <small><strong>التجهيزات:</strong> ${escapeHtml(p.equipments)}</small><br>
+            <small style="color:var(--muted);">${escapeHtml(p.notes)}</small>
+          </td>
+          <td>
+            <select onchange="updateStatus(${p.id}, this.value)" style="padding:0.35rem; font-size:0.82rem; font-weight:700;">
+              <option value="جديد" ${p.status === "جديد" ? "selected" : ""}>🟡 جديد</option>
+              <option value="تم التحقق" ${p.status === "تم التحقق" ? "selected" : ""}>🟢 تم التحقق</option>
+              <option value="مطابق ONSSA" ${p.status === "مطابق ONSSA" ? "selected" : ""}>🟣 مطابق ONSSA</option>
+              <option value="معروض لمستثمر" ${p.status === "معروض لمستثمر" ? "selected" : ""}>🔵 معروض لمستثمر</option>
+              <option value="مغلق" ${p.status === "مغلق" ? "selected" : ""}>🔴 مغلق</option>
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-whatsapp btn-sm" title="إرسال بطاقة بدون اسم المالك للمستثمر" onclick="shareOfferToInvestor(${p.id})">📤 للمستثمر</button><br>
+            <button type="button" class="btn btn-danger" style="margin-top:0.35rem; width:100%;" onclick="askDeleteProperty(${p.id})">حذف</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /**
+   * ==========================================================================
+   * التصدير والاستيراد وإضافة مثال تجريبي
+   * ==========================================================================
+   */
+  function exportCSV() {
+    if (properties.length === 0) {
+      showToast("⚠️ لا توجد بيانات للتصدير حالياً.");
+      return;
+    }
+    const headers = [
+      "التاريخ", "المالك", "الهاتف", "الصفة", "نوع العقار", "العملية",
+      "الوضعية القانونية", "الجهة", "المدينة", "البعد عن الطريق",
+      "مساحة الأرض", "مساحة الكوري م2", "نوع القطيع", "السعة التقديرية ONSSA",
+      "الثمن المطلوب", "العمولة", "التجهيزات", "الحالة", "ملاحظات"
+    ];
+    const rows = properties.map(p => [
+      p.date, p.ownerName, p.ownerPhone, p.senderRole, p.propType, p.dealType,
+      p.legalStatus, p.region, p.city, p.roadAccess, p.landArea, p.barnArea,
+      p.livestockCategory || "", p.capacity, p.price, p.commissionAgreed,
+      p.equipments, p.status, p.notes
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+
+    const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `عقارات_فلاحية_CommerceSahla_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast("📥 تم تحميل ملف Excel (CSV) بنجاح.");
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(properties, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `backup_immobilier_agri_${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast("💾 تم حفظ النسخة الاحتياطية (JSON).");
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          properties = imported;
+          saveToStorage();
+          renderTable();
+          showToast("✅ تم استيراد البيانات بنجاح!");
+        } else {
+          showToast("❌ صيغة الملف غير مدعومة.");
+        }
+      } catch (err) {
+        showToast("❌ تعذر قراءة الملف.");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  function addSampleData() {
+    properties.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleDateString("fr-MA"),
+      ownerName: "الحاج عبد الله (مثال)",
+      ownerPhone: "0661123456",
+      senderRole: "مالك مباشر",
+      propType: "لازاريت / كرنتينا معتمدة",
+      dealType: "كراء",
+      legalStatus: "محفظ (Titre Foncier)",
+      region: "بنسليمان - المحمدية",
+      city: "بنسليمان",
+      roadAccess: "200 متر عن الطريق المعبد",
+      landArea: "3 هكتارات",
+      barnArea: "1400",
+      livestockCategory: "عجول التسمين",
+      capacity: "350",
+      price: "30,000 درهم / شهر",
+      commissionAgreed: "نعم - موافق (شهر كراء أو 2.5% بيع)",
+      equipments: "بئر / صوندا، خزان ماء (شاطو)، كهرباء 380V، سياج / سور خارجي، سكن للحارس / الإدارة",
+      notes: "مسيجة بالكامل وبها سكن للحارس ومخزن أعلاف، قريبة من الطريق السيار.",
+      status: "مطابق ONSSA"
+    });
+    saveToStorage();
+    renderTable();
+    showToast("➕ تمت إضافة عقار تجريبي إلى اللائحة.");
+  }
+
+  // التهيئة عند التشغيل
+  loadProperties();
+  updateStats();
+</script>
+</body>
+</html>
